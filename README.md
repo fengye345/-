@@ -11,7 +11,7 @@
 | `travel-app/` | 早期静态原型（已停用，保留设计存档） | `travel-app/index.html`（停用说明） |
 | `travelog-app/` | React 19 + TypeScript + Vite 前端，含 Capacitor Android 工程 | `travelog-app/README.md` |
 | `travelog-server/` | Spring Boot 3.4 + Java 21 后端，实现 OpenAPI 文档中的 80+ 接口 | `travelog-server/README.md` |
-| `travel-docs/` | 技术架构、软件需求规格、接口文档、OpenAPI 3.1 | `travel-docs/README.md` |
+| `travel-docs/` | 完整技术文档、技术架构、软件需求规格、接口文档、OpenAPI 3.1 | `travel-docs/04-Travelog-技术文档.docx` |
 
 ## 当前运行中的服务
 
