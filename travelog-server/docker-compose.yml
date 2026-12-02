@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: travelog-postgres
+    environment:
+      POSTGRES_DB: travelog
+      POSTGRES_USER: travelog
+      POSTGRES_PASSWORD: travelog
+    ports:
+      - "5432:5432"
+    volumes:
+      - travelog_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travelog -d travelog"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: travelog-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - travelog_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  travelog_pg:
+  travelog_redis:

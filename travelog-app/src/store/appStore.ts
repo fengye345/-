@@ -25,6 +25,7 @@ export type Store = AppData & {
   addPost: (input: PublishedInput) => Post;
   votePost: (id: string, kind: 'valid' | 'invalid' | 'like' | 'save') => void;
   createBox: () => MemoryBox;
+  upsertBox: (box: MemoryBox) => void;
   updateBox: (id: string, patch: Partial<MemoryBox>) => void;
   deleteBox: (id: string) => void;
   restoreBox: (id: string) => void;
@@ -275,6 +276,16 @@ export const useAppStore = create<Store>()(
 
       updateBox(id, patch) {
         set((s) => ({ boxes: s.boxes.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
+      },
+
+      upsertBox(box) {
+        set((s) => {
+          const exists = s.boxes.some((b) => b.id === box.id);
+          return {
+            boxes: exists ? s.boxes.map((b) => (b.id === box.id ? box : b)) : [box, ...s.boxes],
+            metrics: { ...s.metrics, boxCreated: true },
+          };
+        });
       },
 
       deleteBox(id) {

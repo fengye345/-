@@ -1,20 +1,12 @@
 import { useAppStore } from '../store/appStore';
 import { searchCities } from '../lib/citySearch';
 import type { AiAnswer, PublishedInput } from '../types';
+import { ApiError } from './errors';
+import { remoteApi } from './remote';
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export class ApiError extends Error {
-  code: string;
-  status: number;
-  constructor(code: string, message: string, status = 400) {
-    super(message);
-    this.code = code;
-    this.status = status;
-  }
-}
-
-export const api = {
+export const localApi = {
   auth: {
     async login() {
       await delay(320);
@@ -110,3 +102,9 @@ export const api = {
     },
   },
 };
+
+export const api = (
+  (import.meta.env.VITE_API_MODE as string | undefined) === 'remote' ? remoteApi : localApi
+) as typeof localApi;
+
+export { ApiError } from './errors';

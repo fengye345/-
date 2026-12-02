@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:travelog;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 200ms
+
+travelog:
+  seed-demo: true
+  jwt:
+    secret: "travelog-test-secret-2026"
+    access-ttl-seconds: 7200
+    refresh-ttl-seconds: 2592000
+  share:
+    ttl-hours: 24
+  ai:
+    daily-quota: 10

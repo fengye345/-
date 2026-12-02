@@ -5,6 +5,22 @@ server:
 spring:
   application:
     name: travelog-server
+  datasource:
+    url: ${TRAVELOG_DB_URL:jdbc:postgresql://localhost:5432/travelog}
+    username: ${TRAVELOG_DB_USER:travelog}
+    password: ${TRAVELOG_DB_PASSWORD:travelog}
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 2
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  data:
+    redis:
+      host: ${TRAVELOG_REDIS_HOST:localhost}
+      port: ${TRAVELOG_REDIS_PORT:6379}
+      timeout: 2s
   jackson:
     default-property-inclusion: non_null
     serialization:
